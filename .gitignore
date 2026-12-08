@@ -11,3 +11,4 @@ data/
 screenshots-review/
 *.log
 .DS_Store
+.neon-database-url
