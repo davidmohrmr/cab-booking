@@ -1,0 +1,18 @@
+# Render Blueprint: free web service. Secrets are entered in the Render dashboard (sync: false).
+services:
+  - type: web
+    name: one-transportation-booking
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL      # Neon connection string (postgresql://...?...sslmode=require)
+        sync: false
+      - key: DRIVER_PASSWORD   # password for /driver
+        sync: false
+      - key: SESSION_SECRET    # long random string
+        sync: false
+      - key: NODE_VERSION
+        value: "24"
