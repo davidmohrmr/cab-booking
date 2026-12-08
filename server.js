@@ -96,7 +96,7 @@ function createApp({ db, password, secret, clock } = {}) {
     const upcoming = await svc.listBookings(tomorrow, tomorrow + 400 * 1440);
     const byDay = new Map();
     for (const b of upcoming) { if (!byDay.has(b.date)) byDay.set(b.date, []); byDay.get(b.date).push(b); }
-    const recentPast = await svc.listBookings(dayStart - 7 * 1440, dayStart).reverse();
+    const recentPast = (await svc.listBookings(dayStart - 7 * 1440, dayStart)).reverse();
     const pendingCount = [...todayRides, ...upcoming].filter((b) => b.status === 'pending').length;
     res.send(views.dashboardPage(cfg(), {
       today, todayRides, upcomingByDay: [...byDay.entries()], recentPast,
